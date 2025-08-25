@@ -4,6 +4,10 @@ DefaultDependencies=no
 Requires=network-online.target
 After=network-online.target
 Before=remote-fs.target
+# 增加重試機制
+StartLimitIntervalSec=0
+StartLimitBurst=5
+
 
 [Mount]
 What=truenas:/mnt/cachePool/appdata
