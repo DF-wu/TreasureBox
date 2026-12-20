@@ -1,0 +1,5 @@
+# Insert in the common base stage before the first FROM base.
+# Suppress Turborepo build telemetry in stages derived from this base.
+ENV TURBO_TELEMETRY_DISABLED=1
+# Suppress Next.js framework telemetry in those stages.
+ENV NEXT_TELEMETRY_DISABLED=1

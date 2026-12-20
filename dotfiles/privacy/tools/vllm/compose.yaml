@@ -1,0 +1,3 @@
+environment:
+  # Disable vLLM engine usage reporting.
+  VLLM_NO_USAGE_STATS: "1"

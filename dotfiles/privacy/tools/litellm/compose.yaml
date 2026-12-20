@@ -1,0 +1,3 @@
+environment:
+  # Block configured LiteLLM proxy reports to HTTP and local storage.
+  LITELLM_TELEMETRY_DISABLED: "true"

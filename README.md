@@ -34,3 +34,4 @@ Moved on 2026-08-19 with full commit history preserved. That repo is also the
 source code for the skill tooling, so please make changes there rather than
 re-adding a `SKILLS/` directory here.
 
+[Portable privacy kit](dotfiles/privacy/) for fresh installs and per-tool data sharing controls.

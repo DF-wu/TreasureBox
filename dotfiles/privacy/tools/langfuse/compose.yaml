@@ -1,0 +1,3 @@
+environment:
+  # Disable self-hosted Langfuse OSS usage reports where supported by the license.
+  TELEMETRY_ENABLED: "false"

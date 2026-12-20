@@ -1,0 +1,10 @@
+{
+  "agentFeedback": {
+    "mode": "off"
+  },
+  "observability": {
+    "otlpTracesUrl": "",
+    "otlpMetricsUrl": "",
+    "otlpLogsUrl": ""
+  }
+}

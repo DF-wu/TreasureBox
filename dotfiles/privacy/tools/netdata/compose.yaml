@@ -1,0 +1,3 @@
+environment:
+  # Disable anonymous Netdata Agent statistics only for this service.
+  DISABLE_TELEMETRY: "1"

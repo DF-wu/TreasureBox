@@ -1,0 +1,8 @@
+{
+  "telemetry.telemetryLevel": "off",
+  "chat.agentHost.otel.enabled": false,
+  "chat.agentHost.otel.captureContent": false,
+  "github.copilot.chat.otel.enabled": false,
+  "github.copilot.chat.otel.captureContent": false,
+  "github.copilot.chat.otel.captureIdentity": false
+}

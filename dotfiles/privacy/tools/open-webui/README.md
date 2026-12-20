@@ -1,0 +1,5 @@
+# Open WebUI
+
+[Open WebUI 0.14.3](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/backend/open_webui/env.py#L1309-L1316) defaults its own OpenTelemetry export options to false. To keep them off explicitly, merge [these environment entries](compose.yaml) under just the WebUI service. Check [startup instrumentation](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/backend/open_webui/main.py#L651-L656) and verify all four strings are `false` using the [service check](../services/).
+
+[Admin analytics](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/backend/open_webui/main.py#L847-L849) exposes an application dashboard. The [image's dependency flags](https://github.com/open-webui/open-webui/blob/dd63cdd5ee1124ca10ac73bdea8fae7744dc5be5/Dockerfile#L94-L100) are no guarantee about application traffic. These settings do not establish a universal product-reporting switch. Review model providers, tools and voluntary feedback separately.

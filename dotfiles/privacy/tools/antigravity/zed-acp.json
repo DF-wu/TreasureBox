@@ -1,0 +1,14 @@
+{
+  "agent_servers": {
+    "Antigravity": {
+      "type": "custom",
+      "command": "agy",
+      "args": ["acp", "--process-per-session", "--disable-telemetry"],
+      "env": {
+        "ANTIGRAVITY_OTEL_ENABLED": "false",
+        "ANTIGRAVITY_OTEL_TRACES_EXPORTER": "none",
+        "ANTIGRAVITY_OTEL_LOGS_EXPORTER": "none"
+      }
+    }
+  }
+}
