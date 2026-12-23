@@ -1,0 +1,13 @@
+# Pi coding agent
+
+Checked 2026-12-19 against [@earendil-works/pi-coding-agent 1.10.0](https://registry.npmjs.org/@earendil-works/pi-coding-agent/1.10.0). The [old npm package](https://registry.npmjs.org/@mariozechner/pi-coding-agent/0.73.1) points to this successor.
+
+Merge [settings.json](settings.json) into [`~/.pi/agent/settings.json`](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/configuration.md#L1-L13). If the agent directory is customized, use its settings file. Choose **Don't share** if [first-run setup](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/modes/interactive/components/first-time-setup.ts#L18-L25) appears. Trusted project settings can override user settings.
+
+- [`enableAnalytics`](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/settings.md#L174) is a boolean, already false by default. It records the experimental setup preference. Opting in creates a tracking ID. Setting false [does not erase an existing ID](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/settings-manager.ts#L1077-L1093). No active usage uploader tied to this preference was evident in this release.
+- [Pi 1.7.0 removed](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/CHANGELOG.md#L155-L166) install and update reporting, `enableInstallTelemetry` and `PI_TELEMETRY`. The [telemetry library](https://github.com/earendil-works/pi/blob/v1.10.0/packages/telemetry/README.md#L1-L15) ships without an exporter. Embedders and extensions can add their own.
+- [`/share` uploads a session and `/bug` can send diagnostics and conversation text](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/sessions.md#L72-L82). Treat viewer links as sensitive. Model requests, provider retention and training preferences remain separate.
+
+**Older Pi only.** In [1.6.0](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/docs/settings.md#L171), set `"enableInstallTelemetry": false` in agent settings or launch with `PI_TELEMETRY=0` to decline install/update reports and selected provider attribution headers. The [environment value takes precedence](https://github.com/earendil-works/pi/blob/v1.6.0/packages/coding-agent/src/core/telemetry.ts#L3-L13), so remove any conflicting opt-in. This leaves update checks intact. Neither legacy key belongs in 1.7.0 or later.
+
+**Verify** after restarting Pi. Check only `enableAnalytics` in the agent file and any trusted `.pi/settings.json`. The effective value should be `false`. Avoid printing the full files or submitting a test report.

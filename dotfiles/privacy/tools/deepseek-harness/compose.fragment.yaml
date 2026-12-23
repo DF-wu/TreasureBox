@@ -1,0 +1,5 @@
+services:
+  deepseek-harness:
+    environment:
+      # Stop Harness analytics and feedback export. Apply the separate session log patch too.
+      DSH_TELEMETRY_DISABLED: "1"

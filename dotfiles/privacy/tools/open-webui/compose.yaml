@@ -1,0 +1,9 @@
+environment:
+  # Keep Open WebUI instrumentation off.
+  ENABLE_OTEL: "false"
+  # Keep Open WebUI trace export off.
+  ENABLE_OTEL_TRACES: "false"
+  # Keep Open WebUI metric export off.
+  ENABLE_OTEL_METRICS: "false"
+  # Keep Open WebUI log export off.
+  ENABLE_OTEL_LOGS: "false"

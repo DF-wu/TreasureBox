@@ -1,0 +1,7 @@
+services:
+  new-api:
+    environment:
+      # Leave the built-in Umami tag inactive.
+      UMAMI_WEBSITE_ID: ""
+      # Leave the built-in Google Analytics tag inactive.
+      GOOGLE_ANALYTICS_ID: ""

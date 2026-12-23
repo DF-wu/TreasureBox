@@ -1,0 +1,6 @@
+{
+  "experimental": {
+    "openTelemetry": false
+  },
+  "hide_prompt_training_models": true
+}

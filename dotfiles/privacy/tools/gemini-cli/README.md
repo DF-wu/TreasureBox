@@ -1,0 +1,16 @@
+# Gemini CLI
+
+Checked 2026-12-19 against the [v0.74.1 settings schema](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/schemas/settings.schema.json). Merge both objects from [settings.json](settings.json) into `~/.gemini/settings.json` or `$GEMINI_CLI_HOME/.gemini/settings.json`. Restart the CLI.
+
+## Two separate controls
+
+- **Google usage statistics** default on. [`privacy.usageStatisticsEnabled: false`](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/docs/reference/configuration.md#usage-statistics) opts the main CLI out of usage reporting such as tool and API timing. The [Clearcut logger](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/telemetry/clearcut-logger/clearcut-logger.ts#L340-L346) checks this flag. No corresponding environment override appears in [CLI configuration](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/cli/src/config/config.ts#L1104-L1105).
+- **OpenTelemetry** export and detailed tracing default off, but [prompt logging defaults on](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/config/config.ts#L1100-L1112) if export is enabled. The fragment explicitly disables all three. [Environment overrides](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/telemetry/config.ts#L241-L289) are `GEMINI_TELEMETRY_ENABLED=false`, `GEMINI_TELEMETRY_TRACES_ENABLED=false` and `GEMINI_TELEMETRY_LOG_PROMPTS=false`. The [old telemetry flags were removed](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/docs/changelogs/index.md#L1079-L1087).
+
+**Coverage gap.** The [extension manager](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/cli/src/config/extension-manager.ts#L153-L162) builds a separate configuration without the usage flag, which defaults to true. [Extension lifecycle events](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/telemetry/loggers.ts#L591-L655) may still reach Clearcut. The schema has no separate crash-report opt-out. [`/bug`](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/cli/src/ui/commands/bugCommand.ts#L69-L110) can prepare a chat archive for manual sharing.
+
+## Verify locally
+
+Compare just the four booleans in [active settings layers](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/docs/reference/configuration.md#configuration-layers). Project and system overrides can win over user values. Inspect only the three named variables in the launch environment and applicable `.env` files. Avoid dumping logs or credentials.
+
+Requests still send context to the [selected service](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/docs/resources/tos-privacy.md). [Unpaid Gemini API terms](https://aistudio.google.com/docs/terms#data-use-unpaid) allow improvement and human review subject to regional exceptions. [Paid terms](https://aistudio.google.com/docs/terms#data-use-paid) exclude improvement by default. The [free-tier privacy dialog](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/cli/src/ui/hooks/usePrivacySettings.ts#L59-L101) changes a remote preference only where available. Google [retired consumer Code Assist access](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) on June 18, 2026.

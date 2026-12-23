@@ -1,0 +1,7 @@
+telemetry:
+  productTracking:
+    enabled: false
+  rum:
+    enabled: false
+    sessionReplay:
+      enabled: false

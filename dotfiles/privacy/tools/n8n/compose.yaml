@@ -1,0 +1,3 @@
+environment:
+  # Stop n8n diagnostics and editor analytics.
+  N8N_DIAGNOSTICS_ENABLED: "false"

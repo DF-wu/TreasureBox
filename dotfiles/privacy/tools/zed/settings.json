@@ -1,0 +1,10 @@
+{
+  "telemetry": {
+    "metrics": false,
+    "diagnostics": false,
+    "anthropic_retention": false
+  },
+  "edit_predictions": {
+    "allow_data_collection": "no"
+  }
+}

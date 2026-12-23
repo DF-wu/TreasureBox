@@ -1,0 +1,5 @@
+# Arcane
+
+Set [`ARCANE_ANALYTICS_ENABLED=false`](compose.yaml) on the manager. In 3.4.1 the [analyticsEnabled manager setting](https://github.com/getarcaneapp/arcane/blob/fce46c99dbca1ecaa4ca0984956c31e00a4effc5/backend/internal/settings/model.go#L140) defaults to true. The [environment loader](https://github.com/getarcaneapp/arcane/blob/fce46c99dbca1ecaa4ca0984956c31e00a4effc5/backend/internal/settings/helpers.go#L92-L116) derives its name from the key and [environment values override stored settings](https://github.com/getarcaneapp/arcane/blob/fce46c99dbca1ecaa4ca0984956c31e00a4effc5/backend/internal/settings/service.go#L258-L272).
+
+Verify **Anonymous Analytics** is off or check the [manager environment](../services/). The [scheduled heartbeat](https://github.com/getarcaneapp/arcane/blob/fce46c99dbca1ecaa4ca0984956c31e00a4effc5/backend/internal/scheduler/analytics_job.go#L78-L105) then skips sending. [Operator-configured observability](https://github.com/getarcaneapp/arcane/blob/fce46c99dbca1ecaa4ca0984956c31e00a4effc5/backend/internal/bootstrap/telemetry_bootstrap.go#L51-L62) is separate.
